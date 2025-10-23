@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des ventes régionales</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">🛒 Gestion des ventes régionales</h1>
+
+    <!-- ===== Formulaire d’ajout ===== -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <form th:action="@{/add}" method="post" th:object="${vente}">
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Produit</label>
+                        <input type="text" class="form-control" th:field="*{produit}" placeholder="Nom du produit" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Montant</label>
+                        <input type="number" step="0.01" class="form-control" th:field="*{montant}" placeholder="Montant" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Région</label>
+                        <select name="region" class="form-select" required>
+                            <option value="">-- Choisir une région --</option>
+                            <option value="dakar">Dakar</option>
+                            <option value="thies">Thiès</option>
+                            <option value="stlouis">Saint-Louis</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Ajouter la vente</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== Tableau des ventes ===== -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title"> Liste consolidée des ventes</h5>
+<!--            <p class="text-muted mb-3">(Les doublons peuvent apparaître si la synchronisation n’est pas terminée)</p>-->
+
+            <table class="table table-striped align-middle text-center mt-3">
+                <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Produit</th>
+                    <th>Montant (FCFA)</th>
+                    <th>Région</th>
+                    <th>Date de vente</th>
+                    <th>Dernière mise à jour</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="vente : ${ventes}">
+                    <td th:text="${vente.id}">1</td>
+                    <td th:text="${vente.produit}">Produit X</td>
+                    <td th:text="${vente.montant}">1000</td>
+                    <td th:text="${vente.region}">Dakar</td>
+                    <td th:text="${vente.dateVente}">2025-10-21</td>
+                    <td th:text="${vente.updatedAt}">2025-10-21T10:00</td>
+                </tr>
+                <tr th:if="${ventes.isEmpty()}">
+                    <td colspan="6" class="text-center text-muted">Aucune vente enregistrée</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
